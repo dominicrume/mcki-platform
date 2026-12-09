@@ -90,12 +90,12 @@ export function Nav({ currentApp = "web" }: { currentApp?: "web" | "education" |
     <nav className="fixed top-0 inset-x-0 z-50 border-b border-white/5 bg-[#0A192F]">
       <div className="max-w-[1200px] mx-auto px-6 h-20 flex justify-between items-center">
         <a href={webUrl} className="font-display font-bold text-2xl tracking-tight text-white no-underline flex items-center gap-2">
-          <span className="text-ai">MCKI</span><span className="font-sans text-sm font-light tracking-[0.2em] text-white/50 uppercase hidden sm:inline">Solutions</span>
+          <span className="text-ai">MCKI</span><span className="font-sans text-sm font-light tracking-[0.2em] text-white/70 uppercase hidden sm:inline">Solutions</span>
         </a>
         <div className="flex gap-4 sm:gap-8 font-sans text-sm font-medium items-center overflow-x-auto no-scrollbar mask-edges">
-          <a href={educationUrl} className={`no-underline transition-colors whitespace-nowrap ${currentApp === 'education' ? 'text-white' : 'text-white/50 hover:text-white'}`}>Education</a>
-          <a href={aiUrl} className={`no-underline transition-colors whitespace-nowrap ${currentApp === 'ai' ? 'text-white' : 'text-white/50 hover:text-white'}`}>AI & Agents</a>
-          <a href={liveUrl} className={`no-underline transition-colors whitespace-nowrap flex items-center gap-2 ${currentApp === 'live' ? 'text-white' : 'text-white/50 hover:text-white'}`}>
+          <a href={educationUrl} className={`no-underline transition-colors whitespace-nowrap ${currentApp === 'education' ? 'text-white' : 'text-white/70 hover:text-white'}`}>Education</a>
+          <a href={aiUrl} className={`no-underline transition-colors whitespace-nowrap ${currentApp === 'ai' ? 'text-white' : 'text-white/70 hover:text-white'}`}>AI & Agents</a>
+          <a href={liveUrl} className={`no-underline transition-colors whitespace-nowrap flex items-center gap-2 ${currentApp === 'live' ? 'text-white' : 'text-white/70 hover:text-white'}`}>
             <span className="w-1.5 h-1.5 rounded-full bg-red-500"></span> Live
           </a>
           <a href={partnersUrl} className={`no-underline transition-colors px-5 py-2 rounded-full whitespace-nowrap ${currentApp === 'partners' ? 'bg-white text-ink font-bold' : 'bg-white/5 border border-white/10 text-white hover:bg-white/10'}`}>Partners</a>

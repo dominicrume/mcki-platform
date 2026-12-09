@@ -367,12 +367,12 @@ export default function Home() {
                 
                 <div className="flex flex-col sm:flex-row justify-center items-center gap-6 mb-12">
                   <div className="flex flex-col items-center">
-                    <span className="font-sans text-[11px] font-bold tracking-[0.2em] uppercase text-white/40 mb-2">Date</span>
+                    <span className="font-sans text-[11px] font-bold tracking-[0.2em] uppercase text-white/70 mb-2">Date</span>
                     <span className="font-sans text-white/90">{nextEvent.data.date instanceof Date ? nextEvent.data.date.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) : String(nextEvent.data.date)}</span>
                   </div>
                   <div className="hidden sm:block w-px h-8 bg-white/10"></div>
                   <div className="flex flex-col items-center">
-                    <span className="font-sans text-[11px] font-bold tracking-[0.2em] uppercase text-white/40 mb-2">Location</span>
+                    <span className="font-sans text-[11px] font-bold tracking-[0.2em] uppercase text-white/70 mb-2">Location</span>
                     <span className="font-sans text-white/90">{nextEvent.data.venue}</span>
                   </div>
                 </div>
@@ -391,9 +391,9 @@ export default function Home() {
         <div className="max-w-[1200px] mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-8">
           <div className="flex flex-col items-center md:items-start gap-2">
             <span className="font-display font-bold text-2xl tracking-tight text-white">
-              <span className="text-ai">MCKI</span><span className="font-sans text-sm font-light tracking-[0.2em] text-white/50 uppercase ml-2">Solutions</span>
+              <span className="text-ai">MCKI</span><span className="font-sans text-sm font-light tracking-[0.2em] text-white/70 uppercase ml-2">Solutions</span>
             </span>
-            <p className="font-sans text-[13px] text-white/40">© {new Date().getFullYear()} {brand.name}. All rights reserved.</p>
+            <p className="font-sans text-[13px] text-white/70">© {new Date().getFullYear()} {brand.name}. All rights reserved.</p>
           </div>
           
           <div className="flex flex-col md:flex-row items-center gap-4 md:gap-10 font-sans text-[13px] text-white/60">
