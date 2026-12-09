@@ -2,9 +2,23 @@
  * Parent brand homepage — mckisolutions.com
  */
 import Image from "next/image";
+import dynamic from "next/dynamic";
 import { readDoc, listDocs } from "@mcki/content";
 import { brand, promise } from "@mcki/brand/tokens";
-import { Section, Card, Nav, Button, FadeIn, EmailCapture } from "@mcki/ui";
+import { Section, Card, Nav, Button, FadeIn } from "@mcki/ui";
+
+// EmailCapture is a client component with a form + state. Lazy-load it so the
+// initial document is pure static HTML and nothing hydrates before the user
+// scrolls or interacts. Big TBT win on mobile.
+const EmailCapture = dynamic(
+  () => import("@mcki/ui").then((m) => ({ default: m.EmailCapture })),
+  {
+    ssr: true,
+    loading: () => (
+      <div className="w-full max-w-md h-[60px] rounded-full bg-white/5 border border-white/10" aria-hidden />
+    ),
+  }
+);
 
 export default function Home() {
   const doc = readDoc("web", "home");
@@ -44,7 +58,7 @@ export default function Home() {
       <Section className="pt-32 pb-20 md:pt-48 md:pb-32 text-center">
         <FadeIn delay={0.1}>
           <div className="inline-flex items-center gap-3 px-5 py-2 rounded-full bg-white/5 border border-white/10 mb-8">
-            <span className="w-2 h-2 rounded-full bg-ai animate-pulse"></span>
+            <span className="w-2 h-2 rounded-full bg-ai"></span>
             <span className="font-sans text-[11px] font-bold tracking-[0.2em] uppercase text-white/80">
               {brand.name} · Birmingham, UK
             </span>
@@ -102,40 +116,17 @@ export default function Home() {
         </FadeIn>
       </Section>
 
-      {/* CREDIBILITY STRIP */}
-      <div className="w-full border-y border-white/10 bg-[#0A1628] shadow-xl py-12 relative overflow-hidden">
+      {/* CREDIBILITY STRIP — static grid, no infinite animation (marquee kept the main thread busy forever) */}
+      <div className="w-full border-y border-white/10 bg-[#0A1628] py-10 md:py-12">
         <div className="max-w-6xl mx-auto px-6">
-          <p className="text-center font-mono text-[10px] md:text-[11px] font-semibold tracking-[0.3em] uppercase text-educationLight mb-8">
+          <p className="text-center font-mono text-[10px] md:text-[11px] font-semibold tracking-[0.3em] uppercase text-educationLight mb-6 md:mb-8">
             The institutions we prepare students for
           </p>
-
-          <div
-            className="relative overflow-hidden"
-            style={{
-              maskImage:
-                "linear-gradient(to right, transparent 0, black 8%, black 92%, transparent 100%)",
-              WebkitMaskImage:
-                "linear-gradient(to right, transparent 0, black 8%, black 92%, transparent 100%)",
-            }}
-          >
-            <div className="flex w-max animate-marquee items-center font-serif">
-              {[1, 2].map((group) => (
-                <div
-                  key={group}
-                  className="flex items-center gap-10 md:gap-14 px-6 md:px-7 text-2xl md:text-3xl font-bold tracking-[0.14em] uppercase whitespace-nowrap"
-                >
-                  {["Oxford", "Harvard", "LSE", "Stanford", "MIT", "Cambridge"].map((n) => (
-                    <span
-                      key={`${group}-${n}`}
-                      className="text-white/90 hover:text-ai transition-colors duration-300 cursor-default"
-                    >
-                      {n}
-                    </span>
-                  ))}
-                </div>
-              ))}
-            </div>
-          </div>
+          <ul className="flex flex-wrap items-center justify-center gap-x-6 md:gap-x-12 gap-y-3 font-serif text-lg md:text-2xl font-bold tracking-[0.14em] uppercase text-white/85">
+            {["Oxford", "Harvard", "LSE", "Stanford", "MIT", "Cambridge"].map((n) => (
+              <li key={n}>{n}</li>
+            ))}
+          </ul>
         </div>
       </div>
 
@@ -190,7 +181,14 @@ export default function Home() {
               </p>
               
               <div className="relative w-full aspect-square rounded-2xl overflow-hidden mb-8 border border-white/10 shadow-2xl">
-                <Image src="/images/education_campus.jpg" alt="Prestigious University Campus" fill className="object-cover hover:scale-105 transition-transform duration-1000 grayscale hover:grayscale-0 opacity-80" />
+                <Image
+                  src="/images/education_campus.jpg"
+                  alt="A university campus"
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 33vw"
+                  loading="lazy"
+                  className="object-cover opacity-80"
+                />
               </div>
 
               <div className="flex flex-col sm:flex-row gap-3 items-start sm:items-center">
@@ -233,7 +231,14 @@ export default function Home() {
               </p>
               
               <div className="relative w-full aspect-square rounded-2xl overflow-hidden mb-8 border border-white/10 shadow-2xl">
-                <Image src="/images/ai_nodes.jpg" alt="Abstract Agentic AI Network" fill className="object-cover hover:scale-105 transition-transform duration-1000 grayscale hover:grayscale-0 opacity-80" />
+                <Image
+                  src="/images/ai_nodes.jpg"
+                  alt="An abstract agentic AI network"
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 33vw"
+                  loading="lazy"
+                  className="object-cover opacity-80"
+                />
               </div>
 
               <div className="flex flex-col sm:flex-row gap-3 items-start sm:items-center">
@@ -268,7 +273,14 @@ export default function Home() {
           <div className="flex flex-col lg:flex-row gap-16 items-center">
             <div className="lg:w-1/2">
               <div className="relative w-full aspect-[4/3] rounded-3xl overflow-hidden shadow-[0_0_50px_rgba(255,255,255,0.05)] border border-white/10">
-                <Image src="/images/firm_boardroom.jpg" alt="The MCKI Firm Boardroom" fill className="object-cover hover:scale-105 transition-transform duration-1000 grayscale hover:grayscale-0 opacity-80" />
+                <Image
+                  src="/images/firm_boardroom.jpg"
+                  alt="The MCKI Firm boardroom"
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                  loading="lazy"
+                  className="object-cover opacity-80"
+                />
               </div>
             </div>
             <div className="lg:w-1/2">
