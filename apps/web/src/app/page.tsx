@@ -347,14 +347,13 @@ export default function Home() {
       {nextEvent && (
         <Section className="py-24" id="live">
           <div className="relative overflow-hidden rounded-[2.5rem] border border-white/10 bg-[#0d1b2a] p-10 md:p-20 group text-center">
-            {/* Background luxury gradient */}
-            <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-10 mix-blend-overlay"></div>
-            <div className="absolute inset-0 bg-gradient-to-br from-ai/10 via-transparent to-education/10 opacity-50 group-hover:opacity-100 transition-opacity duration-1000"></div>
+            {/* Background luxury gradient — pure CSS, no third-party texture request */}
+            <div className="absolute inset-0 bg-gradient-to-br from-ai/10 via-transparent to-education/10 opacity-60 pointer-events-none"></div>
             
             <FadeIn delay={0.2}>
               <div className="relative z-10 max-w-[800px] mx-auto">
                 <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-red-500/10 border border-red-500/20 text-red-400 mb-8">
-                  <span className="w-2 h-2 rounded-full bg-red-500 animate-pulse"></span>
+                  <span className="w-2 h-2 rounded-full bg-red-500"></span>
                   <span className="font-sans text-[11px] font-bold tracking-[0.2em] uppercase">Upcoming Live Event</span>
                 </div>
                 
