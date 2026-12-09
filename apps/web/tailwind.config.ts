@@ -24,10 +24,10 @@ const config: Config = {
         },
       },
       fontFamily: {
-        sans: ["Inter", "system-ui", "sans-serif"],
-        display: ["'Playfair Display'", "Georgia", "serif"],
-        serif: ["'Playfair Display'", "Georgia", "serif"],
-        mono: ["'JetBrains Mono'", "ui-monospace", "SFMono-Regular", "monospace"],
+        sans: ["var(--font-inter)", "Inter", "system-ui", "sans-serif"],
+        display: ["var(--font-playfair)", "'Playfair Display'", "Georgia", "serif"],
+        serif: ["var(--font-playfair)", "'Playfair Display'", "Georgia", "serif"],
+        mono: ["ui-monospace", "SFMono-Regular", "Menlo", "monospace"],
       },
       fontSize: {
         // Dense product scale — data tables need a tighter step than marketing pages.

@@ -1,27 +1,47 @@
 import "../styles/globals.css";
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
+import { Inter, Playfair_Display } from "next/font/google";
+
+const inter = Inter({
+  subsets: ["latin"],
+  weight: ["400", "500", "700"],
+  display: "swap",
+  variable: "--font-inter",
+  preload: true,
+});
+
+const playfair = Playfair_Display({
+  subsets: ["latin"],
+  weight: ["500", "600", "700"],
+  display: "swap",
+  variable: "--font-playfair",
+  preload: true,
+});
 
 export const metadata: Metadata = {
-  title: "MCKI Solutions — Education & AI",
-  description: "One brand, two pillars: Education consultancy and AI agent builds. We get students into top universities and build the AI agents that run your business.",
+  metadataBase: new URL("https://www.mckisolutions.com"),
+  title: "MCKI Solutions | UK and international admissions. AI that works.",
+  description:
+    "MCKI Solutions. One brand, two divisions. UK and international university admissions, and AI agents built for your business. Birmingham, UK.",
   openGraph: {
     title: "MCKI Solutions",
-    description: "Education consultancy and AI agent builds.",
+    description:
+      "UK and international university admissions, and AI agents built for your business.",
     type: "website",
+    url: "https://www.mckisolutions.com",
   },
 };
 
-import { Nav } from "@mcki/ui";
+export const viewport: Viewport = {
+  themeColor: "#0A192F",
+  width: "device-width",
+  initialScale: 1,
+};
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-      </head>
-      <body className="bg-ink text-white font-sans bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-[#112340] via-ink to-ink min-h-screen antialiased selection:bg-ai/30 selection:text-white">
+    <html lang="en" className={`${inter.variable} ${playfair.variable}`}>
+      <body className="bg-ink text-white font-sans min-h-screen antialiased selection:bg-ai/30 selection:text-white">
         {children}
       </body>
     </html>

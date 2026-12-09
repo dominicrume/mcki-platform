@@ -2,23 +2,48 @@
 @tailwind components;
 @tailwind utilities;
 
-:root { 
-  --education:#1E5B8F; 
-  --ai:#FFD700; 
+:root {
+  --education: #1E5B8F;
+  --ai: #FFD700;
 }
 
-html { scroll-behavior:smooth; }
+html { scroll-behavior: smooth; }
 
-body { 
-  font-family:'Inter',system-ui,sans-serif; 
-  color:#ffffff; 
+body {
+  font-family: var(--font-inter), 'Inter', system-ui, sans-serif;
+  color: #ffffff;
 }
 
-.display, h1, h2, h3, h4, h5, h6 { 
-  font-family:'Playfair Display',Georgia,serif; 
+.display, h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-playfair), 'Playfair Display', Georgia, serif;
 }
 
 ::selection {
-  background: rgba(255, 215, 0, 0.3); /* Gold selection for premium feel */
+  background: rgba(255, 215, 0, 0.3);
   color: white;
+}
+
+/* Pure-CSS fade-in used by @mcki/ui FadeIn. No JS, no framer-motion. */
+@keyframes mckiFadeIn {
+  from { opacity: 0; transform: translate3d(0, 24px, 0); }
+  to   { opacity: 1; transform: translate3d(0, 0,   0); }
+}
+.mcki-fade-in {
+  opacity: 0;
+  animation: mckiFadeIn 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  will-change: opacity, transform;
+}
+@media (prefers-reduced-motion: reduce) {
+  .mcki-fade-in {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+.mask-edges {
+  -webkit-mask-image: linear-gradient(to right, transparent 0, black 6%, black 94%, transparent 100%);
+          mask-image: linear-gradient(to right, transparent 0, black 6%, black 94%, transparent 100%);
 }

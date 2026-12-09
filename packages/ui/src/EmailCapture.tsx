@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useState } from "react";
-import { motion } from "framer-motion";
 import { captureLead } from "./actions";
 
 export function EmailCapture({ ctaText = "Join the waitlist", source = "homepage", accentClass = "bg-ai text-ink" }: { ctaText?: string; source?: string; accentClass?: string }) {
@@ -28,13 +27,9 @@ export function EmailCapture({ ctaText = "Join the waitlist", source = "homepage
   return (
     <div className="w-full max-w-md">
       {status === "success" ? (
-        <motion.div 
-          initial={{ opacity: 0, scale: 0.95 }} 
-          animate={{ opacity: 1, scale: 1 }} 
-          className="p-4 rounded-xl border border-green-500/30 bg-green-500/10 text-center backdrop-blur-md"
-        >
-          <p className="font-sans text-green-400 font-medium">Thank you! You've been added to the list.</p>
-        </motion.div>
+        <div className="mcki-fade-in p-4 rounded-xl border border-green-500/30 bg-green-500/10 text-center">
+          <p className="font-sans text-green-400 font-medium">Thank you! You&apos;ve been added to the list.</p>
+        </div>
       ) : (
         <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-3">
           <input

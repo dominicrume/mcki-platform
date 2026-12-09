@@ -28,32 +28,48 @@ export default function Home() {
   const nextEvent = events.find(e => e.data.status === "live") || events[0];
 
   return (
-    <main className="relative selection:bg-ai/30 selection:text-white">
+    <main className="relative selection:bg-ai/30 selection:text-white bg-ink">
       <Nav currentApp="web" />
-      
-      {/* BACKGROUND EFFECTS */}
-      <div className="fixed inset-0 pointer-events-none z-[-1] bg-ink">
+
+      {/* Decorative glow — desktop only. On mobile the blur layers cost compositor time for no benefit. */}
+      <div
+        className="hidden md:block fixed inset-0 pointer-events-none z-[-1] bg-ink"
+        aria-hidden
+      >
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[800px] bg-ai/5 rounded-full blur-[150px] opacity-50 mix-blend-screen"></div>
         <div className="absolute bottom-0 right-0 w-[600px] h-[600px] bg-education/10 rounded-full blur-[150px] opacity-30 mix-blend-screen"></div>
       </div>
-      
+
       {/* HERO SECTION */}
       <Section className="pt-32 pb-20 md:pt-48 md:pb-32 text-center">
         <FadeIn delay={0.1}>
-          <div className="inline-flex items-center gap-3 px-5 py-2 rounded-full bg-white/5 border border-white/10 mb-8 backdrop-blur-md shadow-lg">
+          <div className="inline-flex items-center gap-3 px-5 py-2 rounded-full bg-white/5 border border-white/10 mb-8">
             <span className="w-2 h-2 rounded-full bg-ai animate-pulse"></span>
             <span className="font-sans text-[11px] font-bold tracking-[0.2em] uppercase text-white/80">
               {brand.name} · Birmingham, UK
             </span>
           </div>
-          
-          <h1 className="font-display font-medium text-[clamp(48px,8vw,96px)] leading-[1.05] tracking-tight mb-8 text-white max-w-[1000px] mx-auto drop-shadow-2xl">
+
+          <h1 className="font-display font-medium text-[clamp(48px,8vw,96px)] leading-[1.05] tracking-tight mb-6 text-white max-w-[1000px] mx-auto">
             We get students in.<br/>
             <span className="italic text-white/50 font-light">and</span> <span className="text-transparent bg-clip-text bg-gradient-to-r from-ai via-[#FFF0B3] to-ai">we build AI that works.</span>
           </h1>
 
-          <p className="font-sans text-[18px] md:text-[22px] font-light text-white/70 max-w-[640px] mx-auto leading-relaxed mb-12">
-            Two divisions, one rule. If our name is on it, it works.
+          {/* The two-door signal: UK admissions, international admissions, and AI agents — all visible */}
+          <div className="flex flex-wrap items-center justify-center gap-2 md:gap-3 text-[11px] md:text-xs font-mono font-semibold uppercase tracking-[0.18em] mb-8">
+            <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-educationLight/40 bg-educationLight/5 text-educationLight">
+              UK universities
+            </span>
+            <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-educationLight/40 bg-educationLight/5 text-educationLight">
+              International admissions
+            </span>
+            <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-ai/40 bg-ai/5 text-ai">
+              AI agents
+            </span>
+          </div>
+
+          <p className="font-sans text-[18px] md:text-[22px] font-light text-white/75 max-w-[640px] mx-auto leading-relaxed mb-12">
+            One brand, two divisions. Education for families applying in the UK and overseas. AI for businesses that need agents that ship.
             <strong className="text-white font-normal block mt-3">Pick a door. First call is on us.</strong>
           </p>
           
