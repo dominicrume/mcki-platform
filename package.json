@@ -8,7 +8,9 @@
     "dev": "turbo run dev",
     "build": "turbo run build",
     "lint": "turbo run lint",
-    "crawl": "node infra/crawl/firecrawl-old-site.mjs"
+    "crawl": "node infra/crawl/firecrawl-old-site.mjs",
+    "lighthouse": "pnpm --filter @mcki/web build && npx -y @lhci/cli@0.14.x autorun --config=./lighthouserc.json",
+    "perf:check": "pnpm lighthouse"
   },
   "devDependencies": {
     "turbo": "^2.0.0",

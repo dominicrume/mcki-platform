@@ -157,6 +157,51 @@ mcki-platform/
 
 ---
 
+## LIGHTHOUSE LOCK — 100 / 100 / 100 / 100 (do NOT regress)
+
+`apps/web` currently scores **100 Performance / 100 Accessibility /
+100 Best Practices / 100 SEO** in Lighthouse (clean profile, desktop).
+This is a load-bearing business asset. Every PR must keep it. CI runs
+Lighthouse against a production build on every push to main and every PR —
+it fails the build if any score drops below the threshold in
+`lighthouserc.json`. See `docs/PERFORMANCE.md` for the full story.
+
+**NEVER ADD without replacing an equally heavy dependency:**
+- `framer-motion`, `lottie-react`, `gsap`, `react-spring`, or any
+  JS-driven animation library. Use pure CSS `@keyframes` and the
+  `FadeIn` component in `packages/ui`.
+- Google Fonts `<link>` tags. Use `next/font/google` (self-hosted,
+  preloaded, zero render-blocking).
+- Third-party script tags (analytics, chat widgets, ad trackers, texture
+  CDNs, fontawesome, etc.). If you must add analytics, use
+  Vercel Analytics or Plausible loaded via `next/script` with
+  `strategy="afterInteractive"` — AND measure before and after.
+- `SessionProvider`, `QueryProvider`, or any global context in the root
+  `layout.tsx`. Scope providers to the route segment that needs them
+  (e.g. `apps/web/src/app/partners/layout.tsx` for auth).
+- `unsafe-eval` in the CSP. Next.js production does not need it.
+- `animate-pulse`, `animate-spin`, or any infinite CSS animation on the
+  initial viewport. They keep the compositor busy forever.
+- `backdrop-blur-*` on elements inside the hero or above the fold.
+- Images without `next/image`, without `sizes`, without explicit `loading`.
+  LCP image gets `priority`; everything else gets `loading="lazy"`.
+- Uncompressed images. Hero / section images must be ≤ 400 KB. Run
+  `sips -Z 1600 -s formatOptions 75 <file>` before committing.
+
+**NEVER DROP:**
+- Lighthouse CI thresholds in `lighthouserc.json`.
+- `experimental.optimizePackageImports` in `apps/web/next.config.js`.
+- The CSP, HSTS, CORP, COOP, Permissions-Policy headers.
+- `text-white/60` or lighter as the minimum contrast for small body text
+  on `bg-ink`. `text-white/40` and `text-white/50` fail WCAG AA on small
+  text — use them only for large display text (≥ 24px).
+
+If a feature genuinely needs a forbidden dependency, update
+`docs/PERFORMANCE.md` first, justify it, and prove the score survives in
+the PR description.
+
+---
+
 ## BUILD ORDER (overnight)
 
 1. Scaffold the monorepo: pnpm-workspace, turbo.json, root config. Commit.
