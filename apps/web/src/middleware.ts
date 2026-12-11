@@ -14,6 +14,17 @@ export function middleware(request: NextRequest) {
     return NextResponse.next();
   }
 
+  // Canonical host: redirect apex → www (and any Railway *.up.railway.app host → www).
+  // Keeps SEO signals, cookies and analytics on one hostname. Only fires when the request
+  // actually reaches the app, so DNS must route the apex here for this to help.
+  const isApex = hostname === 'mckisolutions.com';
+  const isRailwayHost = hostname.endsWith('.up.railway.app');
+  if (isApex || isRailwayHost) {
+    url.protocol = 'https:';
+    url.host = 'www.mckisolutions.com';
+    return NextResponse.redirect(url, 308);
+  }
+
   // The pillars are routes in one app. A subdomain maps onto its own segment, but every
   // pillar path must also resolve as-is from any origin, because the nav links to same-origin
   // paths like /ai. So: pass through anything already addressing a known pillar, and only
